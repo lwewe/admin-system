@@ -223,7 +223,7 @@ function getComponentPath(title) {
     // 蛋糕管理
     '轮播图列表': '/cake/CarouselList.vue',
     '蛋糕分类列表': '/cake/CategoryList.vue',
-
+'线下蛋糕品牌列表': '/cake-order/CakeOrderListonline.vue',
 
     // ========== 电子券管理 ==========
     '品牌列表': '/electronic/ElectronicBrand.vue',
@@ -298,6 +298,7 @@ function getComponentPath(title) {
     '渠道订单列表': '/cake-order/CakeChannel.vue',
     '预付款列表': '/cake-order/CakePrepay.vue',
     '订单列表': '/cake-order/CakeOrderList.vue',
+    
 
 
 

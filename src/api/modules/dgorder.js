@@ -143,3 +143,40 @@ export function gysExportOrder(data) {
     data: data
   })
 }
+
+
+// 烘培订单列表
+export function hqOrderList(data) {
+  return request({
+    url: '/admin/v1/dgorder/hqorderList',
+    method: 'post',
+    data: data
+  })
+}
+
+// 查看烘培订单
+export function getHqOrder(data) {
+  return request({
+    url: '/admin/v1/dgorder/getHqorder',
+    method: 'post',
+    data: data
+  })
+}
+
+// 删除烘培订单
+export function delHqOrder(data) {
+  return request({
+    url: '/admin/v1/dgorder/delHqorder',
+    method: 'post',
+    data: data
+  })
+}
+
+// 导出烘培订单
+export function hqExportOrder(data) {
+  return request({
+    url: '/admin/v1/dgorder/hqExportOrder',
+    method: 'post',
+    data: data
+  })
+}

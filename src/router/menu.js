@@ -180,6 +180,10 @@ export const menuList = [
         path: 'address',
         name: 'CakeAddress',
         meta: { title: '地址列表' }
+      },{
+        path: 'listonline',
+        name: 'CakeOrderListonline',
+        meta: { title: '线下蛋糕品牌列表' }
       }
     ]
   },

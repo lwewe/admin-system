@@ -841,7 +841,68 @@ export function editFbcake(data) {
   })
 }
 
+// 线下蛋糕品牌列表
+export function hpBrandList(data) {
+  return request({
+    url: '/admin/v1/cake/hpbrand',
+    method: 'post',
+    data: data
+  })
+}
 
+// 查看线下蛋糕品牌
+export function getHpBrand(data) {
+  return request({
+    url: '/admin/v1/cake/getpbrand',
+    method: 'post',
+    data: data
+  })
+}
+
+// 修改线下蛋糕品牌
+export function editHpBrand(data) {
+  return request({
+    url: '/admin/v1/cake/edithpbrand',
+    method: 'post',
+    data: data
+  })
+}
+
+// 删除线下蛋糕品牌
+export function delHpBrand(data) {
+  return request({
+    url: '/admin/v1/cake/delhpbrand',
+    method: 'post',
+    data: data
+  })
+}
+
+// 修改排序
+export function pxHpBrand(data) {
+  return request({
+    url: '/admin/v1/cake/pxhpbrand',
+    method: 'post',
+    data: data
+  })
+}
+
+// 快速转换发布/推荐状态（type: sh-显示状态 / tuij-推荐状态）
+export function switchHpBrand(data) {
+  return request({
+    url: '/admin/v1/cake/switchhpbrand',
+    method: 'post',
+    data: data
+  })
+}
+
+// 更新线下蛋糕品牌（可用）
+export function gxHpBrand(data) {
+  return request({
+    url: '/admin/v1/cake/gxhpbrand',
+    method: 'post',
+    data: data
+  })
+}
 
 //分类列表
 export function classifyListcake(data) {

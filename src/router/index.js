@@ -460,6 +460,24 @@ const routes = [
               title: '地址列表',
               requiresAuth: true
             }
+          }, {
+            path: 'listonline',
+            name: 'CakeOrderListonline',
+            component: () => import('@/views/cake/CakeOrderListonline.vue'),
+            meta: {
+              title: '订单列表',
+              requiresAuth: true
+            }, children: [
+              {
+                path: 'CakeOrderListonlinedetails',
+                name: 'CakeOrderListonlinedetails',
+                component: () => import('@/views/cake/CakeOrderListonlinedetails.vue'),
+                meta: {
+                  title: '订单详情',
+                  requiresAuth: true
+                }
+              }
+            ]
           }
         ]
       }, {
@@ -1241,7 +1259,28 @@ const routes = [
                 }
               }
             ]
+          }, {
+            path: 'cakeweb',
+            name: 'CakeWeb',
+            component: () => import('@/views/cake-order/CakeWeb.vue'),
+            meta: {
+              title: '烘培订单列表',
+              requiresAuth: true
+            }, children: [
+              {
+                path: 'cakewebdetails',
+                name: 'CakeWebdetails',
+                component: () => import('@/views/cake-order/CakeWebdetails.vue'),
+                meta: {
+                  title: '烘培详情',
+                  requiresAuth: true
+                }
+              }
+            ]
           }
+
+
+
 
         ]
       },

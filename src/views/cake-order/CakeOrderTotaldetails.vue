@@ -27,7 +27,7 @@
                 </td>
                 <td width="20%">电子券 * {{ order.num }}</td>
                 <td width="10%"><span class="price-text"><span class="fs10">￥</span>{{ order.zongji
-                }}</span></td>
+                    }}</span></td>
                 <td width="15%">{{ formatTime(order.add_time) }}</td>
               </tr>
             </tbody>
@@ -73,13 +73,13 @@
                   </th> -->
 
                   <!-- <th style="text-align: left;font-size: 12px;"> -->
-                 
-                    <!-- 主状态（供应商侧 0-4） -->
-                    <!-- <span :style="{ color: getStateColor(getOrderStatus(info)) }">
+
+                  <!-- 主状态（供应商侧 0-4） -->
+                  <!-- <span :style="{ color: getStateColor(getOrderStatus(info)) }">
                      {{ getStateText(getOrderStatus(info)) }}
                     </span> -->
-                    <!-- 蛋叔侧状态（0-3），有才显示 -->
-                    <!-- <span v-if="getDgStatus(info) !== ''" style="margin-left: 6px; color: #909399; font-size: 12px;">
+                  <!-- 蛋叔侧状态（0-3），有才显示 -->
+                  <!-- <span v-if="getDgStatus(info) !== ''" style="margin-left: 6px; color: #909399; font-size: 12px;">
                       <span :style="{ color: getDgStatusColor(getDgStatus(info)) }">{{
                         getDgStatusText(getDgStatus(info)) }}</span>
                     </span> -->
@@ -87,14 +87,14 @@
 
 
                   <th style="text-align: left;font-size: 12px;">
-  <span :style="{ color: getDisplayStatusColor(info) }">
-    {{ getDisplayStatusText(info) }}
-  </span>
-  <!-- 供应商订单额外标注一下来源 -->
-  <span v-if="info.gid && info.gid != 0" style="margin-left: 6px; color: #909399; font-size: 12px;">
-    (供应商)
-  </span>
-</th>
+                    <span :style="{ color: getDisplayStatusColor(info) }">
+                      {{ getDisplayStatusText(info) }}
+                    </span>
+                    <!-- 供应商订单额外标注一下来源 -->
+                    <span v-if="info.gid && info.gid != 0" style="margin-left: 6px; color: #909399; font-size: 12px;">
+                      (供应商)
+                    </span>
+                  </th>
 
                   <!-- <th colspan="3" style="text-align: left;" v-if="info.dg_order_no">蛋糕订单号：{{ info.dg_order_no }}</th> -->
                 </tr>
@@ -147,7 +147,7 @@
                     <span v-if="getDgStatus(info) !== ''" style="margin-left: 6px; color: #909399; font-size: 12px;">
                       <span :style="{ color: getDgStatusColor(getDgStatus(info)) }">{{
                         getDgStatusText(getDgStatus(info))
-                        }}</span>
+                      }}</span>
                     </span>
                   </td>
 
@@ -249,24 +249,20 @@
                 </el-timeline-item>
               </el-timeline>
             </div> -->
-<div class="logistics-box" v-if="hasLogistics(info)">
-  <div class="logistics-header">
-    <i class="el-icon-truck"></i> 物流信息
-    <span v-if="getExpressCp(info)" style="margin-left: 12px; font-weight: normal; color: #666;">
-      {{ getExpressCp(info) }}：{{ getExpressNo(info) }}
-    </span>
-  </div>
-  <el-timeline style="padding: 15px 20px;">
-    <el-timeline-item
-      v-for="(item, i) in getLogisticsList(info)"
-      :key="i"
-      :timestamp="item.AcceptTime"
-      placement="top"
-      :color="i === 0 ? '#67C23A' : undefined">
-      {{ item.AcceptStation }}
-    </el-timeline-item>
-  </el-timeline>
-</div>
+            <div class="logistics-box" v-if="hasLogistics(info)">
+              <div class="logistics-header">
+                <i class="el-icon-truck"></i> 物流信息
+                <span v-if="getExpressCp(info)" style="margin-left: 12px; font-weight: normal; color: #666;">
+                  {{ getExpressCp(info) }}：{{ getExpressNo(info) }}
+                </span>
+              </div>
+              <el-timeline style="padding: 15px 20px;">
+                <el-timeline-item v-for="(item, i) in getLogisticsList(info)" :key="i" :timestamp="item.AcceptTime"
+                  placement="top" :color="i === 0 ? '#67C23A' : undefined">
+                  {{ item.AcceptStation }}
+                </el-timeline-item>
+              </el-timeline>
+            </div>
 
           </div>
         </template>
@@ -278,7 +274,7 @@
             <div><span class="gray-label">电话：</span>{{ order.address.phone }}</div>
             <div><span class="gray-label">收货地址：</span>{{ order.address.province }}{{ order.address.city }}{{
               order.address.area
-              }}{{ order.address.addr }}</div>
+            }}{{ order.address.addr }}</div>
           </div>
         </el-card>
         <!-- ========== 支付信息（独立板块） ========== -->
@@ -288,7 +284,7 @@
             <div v-if="order.total_fee > 0" style="margin-bottom: 6px;">
               <span class="gray-label">微信支付：</span><span class="price-text"><span class="fs10">￥</span>{{
                 order.total_fee
-              }}</span>
+                }}</span>
             </div>
             <div v-if="order.fuli_list && order.fuli_list.length > 0">
               <div v-for="card in order.fuli_list" :key="card.id" v-if="card.id !== 'wx'">
@@ -396,7 +392,7 @@ export default {
         1: '超级卡', 2: '蛋糕卡', 3: '电影卡', 4: '图书卡',
         5: '超级券', 6: '蛋糕券', 7: '电影券', 8: '图书券',
         9: '悦享卡', 10: '商城尊享券', 11: '电影尊享券',
-        12: '蛋糕尊享券', 13: '提货券', 14: '工会消费券'
+        12: '蛋糕尊享券', 13: '提货券', 14: '工会消费券', 15: '超级A卡', 16: '蛋糕A卡'
       },
       cardColorMap: {
         1: 'danger', 2: 'danger', 3: 'warning', 4: 'info',
@@ -413,48 +409,48 @@ export default {
   },
   methods: {
     // 当前订单实际要显示的状态值
-getDisplayStatus(info) {
-  // 蛋糕叔叔订单（无供应商）→ 用蛋叔侧 status（0-3）
-  if (!info?.gid || info.gid == 0) {
-    const d = this.getOrderInfoData(info)
-    if (d?.status !== undefined && d?.status !== null && d?.status !== '') {
-      return { value: d.status, type: 'dg' }
-    }
-  }
-  // 供应商订单 → 用 state（0-4）
-  return { value: info?.state ?? '', type: 'supplier' }
-},
+    getDisplayStatus(info) {
+      // 蛋糕叔叔订单（无供应商）→ 用蛋叔侧 status（0-3）
+      if (!info?.gid || info.gid == 0) {
+        const d = this.getOrderInfoData(info)
+        if (d?.status !== undefined && d?.status !== null && d?.status !== '') {
+          return { value: d.status, type: 'dg' }
+        }
+      }
+      // 供应商订单 → 用 state（0-4）
+      return { value: info?.state ?? '', type: 'supplier' }
+    },
 
-getDisplayStatusText(info) {
-  const { value, type } = this.getDisplayStatus(info)
-  return type === 'dg' ? this.getDgStatusText(value) : this.getStateText(value)
-},
+    getDisplayStatusText(info) {
+      const { value, type } = this.getDisplayStatus(info)
+      return type === 'dg' ? this.getDgStatusText(value) : this.getStateText(value)
+    },
 
-getDisplayStatusColor(info) {
-  const { value, type } = this.getDisplayStatus(info)
-  return type === 'dg' ? this.getDgStatusColor(value) : this.getStateColor(value)
-},
+    getDisplayStatusColor(info) {
+      const { value, type } = this.getDisplayStatus(info)
+      return type === 'dg' ? this.getDgStatusColor(value) : this.getStateColor(value)
+    },
     // 是否有物流
-hasLogistics(info) {
-  const w = info?.wuliu_list
-  return w && w.hasData == 1 && Array.isArray(w.contents) && w.contents.length > 0
-},
+    hasLogistics(info) {
+      const w = info?.wuliu_list
+      return w && w.hasData == 1 && Array.isArray(w.contents) && w.contents.length > 0
+    },
 
-// 物流轨迹列表
-getLogisticsList(info) {
-  const w = info?.wuliu_list
-  return Array.isArray(w?.contents) ? w.contents : []
-},
+    // 物流轨迹列表
+    getLogisticsList(info) {
+      const w = info?.wuliu_list
+      return Array.isArray(w?.contents) ? w.contents : []
+    },
 
-// 物流公司
-getExpressCp(info) {
-  return info?.wuliu_list?.express_cp || ''
-},
+    // 物流公司
+    getExpressCp(info) {
+      return info?.wuliu_list?.express_cp || ''
+    },
 
-// 快递单号
-getExpressNo(info) {
-  return info?.wuliu_list?.express_no || ''
-},
+    // 快递单号
+    getExpressNo(info) {
+      return info?.wuliu_list?.express_no || ''
+    },
     // 蛋叔侧状态（orderinfo_list[0].status）
     getDgStatus(info) {
       const d = this.getOrderInfoData(info)

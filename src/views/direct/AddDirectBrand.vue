@@ -35,7 +35,19 @@
           </el-upload>
           <span class="color666 fs12">尺寸:160*160,大小：1M以内.</span>
         </el-form-item>
-
+     <el-form-item label="图标：" prop="tbimg">
+          <el-upload 
+            class="avatar-uploader" 
+            action=""
+            :auto-upload="true"
+            :show-file-list="false" 
+            :http-request="(opt) => customUpload(opt, 'tbimg')"
+            :before-upload="beforeImageUpload">
+            <img v-if="productForm.tbimg" :src="productForm.tbimg" class="avatar">
+            <i v-else class="el-icon-plus avatar-uploader-icon"></i>
+          </el-upload>
+          <span class="color666 fs12">尺寸:160*160,大小：1M以内.</span>
+        </el-form-item>
         <!-- 使用说明 -->
         <el-form-item label="使用说明：" prop="content">
           <div class="wangeditor-box" style="width: 90%; border: 1px solid #ccc;">
@@ -106,7 +118,8 @@ export default {
         img: '',
         content: '',
         sh: 1,            // 1-即时发布 0-暂不发布
-        add_time: ''
+        add_time: '',
+         tbimg: '', 
       },
 
       rules: {
@@ -166,7 +179,7 @@ export default {
             pid: data.pid !== undefined ? data.pid : 1,
             title: data.title || '',
             px: data.px || 50,
-            img: data.img || '',
+            img: data.img || '',tbimg: data.tbimg || '',   // 图标
             content: data.content || '',
             sh: data.sh !== undefined ? data.sh : 1,
             add_time: data.add_time ? this.formatDateTime(data.add_time) : ''
@@ -239,7 +252,7 @@ export default {
       }
     },
 
-    async customUpload(options) {
+         async customUpload(options, field = 'img') {
       const { file, onSuccess, onError } = options
       
       const loading = this.$loading({
@@ -273,7 +286,7 @@ export default {
         loading.close()
 
         if (response.data.status === 200) {
-          this.productForm.img = response.data.data
+          this.productForm[field] = response.data.data
           this.$message.success('图片上传成功')
           if (onSuccess) onSuccess(response.data)
         } else {
@@ -283,7 +296,7 @@ export default {
       } catch (error) {
         loading.close()
         if (error.response?.data?.status === 200) {
-          this.productForm.img = error.response.data.data
+          this.productForm[field] = error.response.data.data
           this.$message.success('图片上传成功')
           if (onSuccess) onSuccess(error.response.data)
         } else {
@@ -319,6 +332,7 @@ export default {
               title: this.productForm.title,
               px: this.productForm.px,
               img: this.productForm.img,
+              tbimg: this.productForm.tbimg, 
               content: this.productForm.content,
               sh: this.productForm.sh,
               add_time: this.productForm.add_time

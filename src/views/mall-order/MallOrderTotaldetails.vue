@@ -1,11 +1,6 @@
 <template>
   <div>
-    <!-- 顶部操作栏 -->
-    <!-- <div class="page-header">
-      <el-button icon="el-icon-arrow-left" size="small" @click="goBack">返回</el-button>
-      <span class="page-title">订单详情 #{{ $route.query.id }}</span>
-      <el-button size="small" type="primary" icon="el-icon-refresh" @click="refreshDetail">刷新</el-button>
-    </div> -->
+     
     <el-card>
       <div v-loading="loading" element-loading-text="加载中...">
         <template v-if="orderDetail">
@@ -153,9 +148,10 @@
                   </tr>
 
                   <!-- 备注 -->
-                  <tr :key="'remark-' + subIdx">
+                  <tr :key="'remark-' + subIdx"  v-if="subOrder.child_flag == 0">
                     <td colspan="5" style="text-align: left; padding: 8px 16px;" class="fs12">
                       订单备注：{{ subOrder.remark }}
+                      
                     </td>
                   </tr>
 
@@ -163,7 +159,7 @@
 
                   <!-- 快递详细内容（展开时显示） -->
 
-                  <template v-for="(express, expIdx) in subOrder._expressList">
+                  <template v-for="(express, expIdx) in subOrder._expressList" v-if="subOrder.child_flag == 0">
                     <!-- 快递选择行 -->
                     <tr :key="'kd-' + subIdx + '-' + expIdx">
                       <td style="text-align: left;">
@@ -221,7 +217,7 @@
 
 
                   <!-- 操作行 -->
-                  <tr :key="'action-' + subIdx">
+                  <tr :key="'action-' + subIdx" v-if="subOrder.child_flag == 0">
                     <td style="text-align: left;">
                       <select v-model="subOrder.state" class="form-select" style="width:160px;font-size: 12px;">
                         <option :value="0">未发货</option>
@@ -453,7 +449,12 @@ export default {
         11: '电影尊享券',
         12: '蛋糕尊享券',
         13: '提货券',
-        14: '工会消费券'
+        14: '工会消费券',
+        15: '超级A卡',
+        16: '蛋糕A卡'
+
+
+
       }
       return typeMap[pid] || '福利卡(' + pid + ')'
     },

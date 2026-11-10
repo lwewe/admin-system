@@ -9,6 +9,8 @@
               <el-option label="超级卡" value="1"></el-option>
               <el-option label="蛋糕卡" value="2"></el-option>
               <el-option label="电影卡" value="3"></el-option>
+              <el-option label="超级A卡" value="15"></el-option>
+              <el-option label="蛋糕A卡" value="16"></el-option>
               <el-option label="图书卡" value="4"></el-option>
               <el-option label="超级券" value="5"></el-option>
               <el-option label="蛋糕券" value="6"></el-option>
@@ -20,6 +22,9 @@
               <el-option label="蛋糕尊享券" value="12"></el-option>
               <el-option label="提货券" value="13"></el-option>
               <el-option label="工会消费券" value="14"></el-option>
+              
+
+
             </el-select>
           </el-form-item>
           <el-form-item label="">
@@ -63,6 +68,8 @@
               <el-option label="超级卡" :value="1"></el-option>
               <el-option label="蛋糕卡" :value="2"></el-option>
               <el-option label="电影卡" :value="3"></el-option>
+               <el-option label="超级A卡" value="15"></el-option>
+              <el-option label="蛋糕A卡" value="16"></el-option>
               <el-option label="图书卡" :value="4"></el-option>
               <el-option label="超级券" :value="5"></el-option>
               <el-option label="蛋糕券" :value="6"></el-option>
@@ -74,6 +81,10 @@
               <el-option label="电影尊享券" :value="11"></el-option>
               <el-option label="蛋糕尊享券" :value="12"></el-option>
               <el-option label="提货券" :value="13"></el-option>
+
+             
+
+
             </el-select>
           </el-form-item>
 
@@ -246,7 +257,7 @@
               <span :style="{ color: getPidBgColor(scope.row.pid) }" size="small">
                 [{{ getPidName(scope.row.pid) }}]
               </span>
-              <span>{{scope.row.title}}</span>
+              <span>{{ scope.row.title }}</span>
             </template>
           </el-table-column>
           <el-table-column label="开卡客户名称" min-width="200" align="left">
@@ -391,7 +402,12 @@ export default {
         1: '超级卡', 2: '蛋糕卡', 3: '电影卡', 4: '图书卡',
         5: '超级券', 6: '蛋糕券', 7: '电影券', 8: '图书券',
         9: '悦享卡', 10: '商城尊享券', 11: '电影尊享券',
-        12: '蛋糕尊享券', 13: '提货券', 14: '工会消费券'
+        12: '蛋糕尊享券', 13: '提货券', 14: '工会消费券', 15: '超级A卡', 16: '蛋糕A卡',
+
+
+
+
+
       }
       return map[pid] || '未知'
     },
@@ -561,45 +577,45 @@ export default {
     //     this.getList()
     //   }
     // },
-// ==================== 发布/取消发布（带确认框） ====================
-async handleFbCard(row) {
-  const targetStatus = row.sh ? 1 : 0
-  const actionText = targetStatus === 1 ? '发布' : '下架'
-  
-  try {
-    await this.$confirm(`确认${actionText}该福利卡吗？`, '提示', {
-      confirmButtonText: '确定',
-      cancelButtonText: '取消',
-      type: 'warning'
-    })
-  } catch {
-    // 用户取消，恢复原来的状态
-    this.getList()
-    return
-  }
-  
-  if (this.statusChanging) return
-  this.statusChanging = true
+    // ==================== 发布/取消发布（带确认框） ====================
+    async handleFbCard(row) {
+      const targetStatus = row.sh ? 1 : 0
+      const actionText = targetStatus === 1 ? '发布' : '下架'
 
-  try {
-    const res = await fbCard({ id: row.id })
-    if (res.code === 200) {
-      this.$message.success(res.msg || `${actionText}成功`)
-      row.sh = res.data.sh
-    } else {
-      this.$message.error(res.msg || `${actionText}失败`)
-      // 失败时重新获取列表恢复状态
-      this.getList()
-    }
-  } catch (error) {
-    console.error('切换发布状态失败:', error)
-    this.$message.error('网络错误，请稍后重试')
-    // 失败时重新获取列表恢复状态
-    this.getList()
-  } finally {
-    this.statusChanging = false
-  }
-},
+      try {
+        await this.$confirm(`确认${actionText}该福利卡吗？`, '提示', {
+          confirmButtonText: '确定',
+          cancelButtonText: '取消',
+          type: 'warning'
+        })
+      } catch {
+        // 用户取消，恢复原来的状态
+        this.getList()
+        return
+      }
+
+      if (this.statusChanging) return
+      this.statusChanging = true
+
+      try {
+        const res = await fbCard({ id: row.id })
+        if (res.code === 200) {
+          this.$message.success(res.msg || `${actionText}成功`)
+          row.sh = res.data.sh
+        } else {
+          this.$message.error(res.msg || `${actionText}失败`)
+          // 失败时重新获取列表恢复状态
+          this.getList()
+        }
+      } catch (error) {
+        console.error('切换发布状态失败:', error)
+        this.$message.error('网络错误，请稍后重试')
+        // 失败时重新获取列表恢复状态
+        this.getList()
+      } finally {
+        this.statusChanging = false
+      }
+    },
     // ==================== 添加/编辑弹窗 ====================
     openAddDialog() {
       this.isEdit = false
