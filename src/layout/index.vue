@@ -154,7 +154,7 @@ export default {
           }
           // 来一票
           if (data.laiyipiao !== undefined) {
-            tableData.push({ name: '来一票（景区）', amount: Number(data.laiyipiao).toFixed(2) })
+            tableData.push({ name: '来一票（景区，烘培）', amount: Number(data.laiyipiao).toFixed(2) })
           }
           // 蚂蚁星球（分转元）
           if (data.mayixingqiu?.provision_amount !== undefined) {

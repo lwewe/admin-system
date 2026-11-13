@@ -65,10 +65,23 @@
               {{ scope.row.id }}
             </template>
           </el-table-column>
-
+<el-table-column label="品牌" align="center" width="80">
+            <template slot-scope="scope">
+              <div class="dflex al-center" style="justify-content: center;">
+                <img v-if="scope.row.brandInfo && scope.row.brandInfo.logoThumbUrl"
+                  :src="scope.row.brandInfo.logoThumbUrl" alt=""
+                  style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px;"
+                  @error="handleImageError($event)" />
+               
+              </div>
+            </template>
+          </el-table-column>
           <el-table-column label="订单号" align="center" min-width="200">
             <template slot-scope="scope">
+              订单号 <br>
               <span>{{ scope.row.order_no }}</span>
+
+              <div>品牌方订单号 <br><span>{{ scope.row.order_code }}</span></div>
             </template>
           </el-table-column>
 
@@ -78,24 +91,21 @@
             </template>
           </el-table-column>
 
-          <el-table-column label="品牌方订单号" align="center" min-width="170">
+          <!-- <el-table-column label="品牌方订单号" align="center" min-width="170">
             <template slot-scope="scope">
               <span>{{ scope.row.order_code }}</span>
             </template>
-          </el-table-column>
+          </el-table-column> -->
 
-          <el-table-column label="品牌 / 店铺" align="center" min-width="200">
+          <el-table-column label="品牌 / 店铺" align="left" min-width="200">
             <template slot-scope="scope">
-              <div class="dflex al-center" style="justify-content: center;">
-                <img v-if="scope.row.brandInfo && scope.row.brandInfo.logoThumbUrl"
-                  :src="scope.row.brandInfo.logoThumbUrl" alt=""
-                  style="width: 40px; height: 40px; object-fit: contain; border-radius: 4px;"
-                  @error="handleImageError($event)" />
+              
+                 
                 <div class="txtleft ml10">
                   <div class="product-name">{{ scope.row.brandName }}</div>
                   <span class="blueCl">{{ scope.row.shopName }}</span>
                 </div>
-              </div>
+               
             </template>
           </el-table-column>
 
@@ -110,9 +120,9 @@
           <el-table-column label="金额" align="center" min-width="110">
             <template slot-scope="scope">
               <div class="price-text">
-                <span class="fs10">￥</span>{{ scope.row.total_fee }}
+               <span class="fs10">￥</span>{{ scope.row.total_fee }}
               </div>
-              <div class="fs10" style="color:#909399;">原价 <span style="font-size: 10px;">￥</span>{{ scope.row.price }}
+              <div class="fs10" style="color:#909399;">协议价 <span style="font-size: 10px;">￥</span>{{ scope.row.price }}
               </div>
             </template>
           </el-table-column>
