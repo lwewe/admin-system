@@ -78,8 +78,8 @@
                 </td>
                 <td style="text-align: left;">
                   <el-select v-model="editForm.kdid" size="small" style="width: 140px;">
-                    <el-option label="请选择快递公司" value="0"></el-option>
-                    <el-option label="商家配送" value="100"></el-option>
+                    <el-option label="请选择快递公司" :value="0"></el-option>
+                    <el-option label="商家配送" :value="100"></el-option>
                     <el-option v-for="kd in kuaidiList" :key="kd.id" :label="kd.code + '-' + kd.name"
                       :value="kd.id"></el-option>
                   </el-select>
@@ -292,7 +292,7 @@ export default {
           if (res.data.address) this.order.address = res.data.address
           this.editForm = {
             state: String(this.orderShow.state || 0),
-            kdid: String(this.orderShow.kdid || 0),
+            kdid: Number(this.orderShow.kdid || 0),
             num: this.orderShow.num || '',
             con: this.orderShow.con || ''
           }

@@ -248,8 +248,13 @@
           </el-table-column>
           <el-table-column label="发布" min-width="190" align="center">
             <template slot-scope="scope">
-              <div>后台 ID:{{ scope.row.uid }}</div>
-              <div>{{ scope.row.gongyingshang ? scope.row.gongyingshang.username : '-' }}</div>
+              <div v-if="scope.row.flag == 0"> 接口 <br> {{ scope.row.productid }}</div>
+              <div v-else>
+                <div>后台 ID:{{ scope.row.uid }}</div>
+
+                <div>{{ scope.row.gongyingshang ? scope.row.gongyingshang.username : '-' }}</div>
+              </div>
+
             </template>
           </el-table-column>
           <!-- 上架状态 -->

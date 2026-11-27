@@ -618,7 +618,7 @@ export default {
         const isAdmin = localStorage.getItem('is_super_admin') === '1'
 
         if (isAdmin) {
-          params.append('flag', '1')
+          params.append('flag', '2')
           if (cityId) {
             params.append('city_id', cityId)
           }
