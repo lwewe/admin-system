@@ -57,6 +57,7 @@
               <el-option label="蚂蚁星球" value="1"></el-option>
               <el-option label="奇票" value="2"></el-option>
               <el-option label="岚廷(无忧点单)" value="3"></el-option>
+              <el-option label="来一票(易点餐)" value="4"></el-option>
             </el-select>
           </el-form-item>
 
@@ -71,6 +72,12 @@
               <el-option label="瑞幸咖啡" value="rxkf"></el-option>
               <el-option label="库迪" value="kd"></el-option>
               <el-option label="塔斯汀" value="tas"></el-option>
+              <el-option label="霸王茶姬" value="chagee"></el-option>
+              <el-option label="德克士" value="dicos"></el-option>
+              <el-option label="茉莉奶白" value="molly"></el-option>
+              <el-option label="古茗" value="guming"></el-option>
+              <el-option label="喜茶" value="xc"></el-option>
+ 
             </el-select>
           </el-form-item>
 
@@ -154,6 +161,22 @@
         </div>
       </div>
     </template>
+    <!-- 来一票 type=4：使用 goods_list -->
+<template v-else-if="scope.row.type == 4">
+  <div v-for="(item, idx) in scope.row.goods_list" :key="idx" class="dflex al-center mb10">
+    <img :src="item.productImage" alt="" style="width: 60px; height: 60px; object-fit: cover;">
+    <div class="txtleft ml10">
+      <div class="blackCl">{{ item.productName }}</div>
+      <span class="color999" v-if="item.memo">{{ item.memo }}</span>
+      <div class="color666 fs12">
+         
+
+        <span>市场价：<span class="fs10">￥</span>{{ item.marketPrice }} * {{ item.num }}</span>
+<span class="pl20">支付：<span class="fs10">￥</span>{{ item.amount }} * {{ item.num }}</span>
+      </div>
+    </div>
+  </div>
+</template>
     <!-- 其他平台：使用 goods_list -->
     <template v-else>
       <div v-for="(item, idx) in scope.row.goods_list" :key="idx" class="dflex al-center mb10">
@@ -555,20 +578,23 @@ export default {
     },
 
     // 获取渠道名称
-    getTypeName(type) {
-      const map = { 1: '蚂蚁星球', 2: '奇票', 3: '岚廷' }
-      return map[type] || '未知'
-    },
+   getTypeName(type) {
+  const map = { 1: '蚂蚁星球', 2: '奇票', 3: '岚廷', 4: '来一票' }
+  return map[type] || '未知'
+},
 
     // 获取栏目名称
-    getPfName(pf) {
-      const map = {
-        kfc: '肯德基', mdl: '麦当劳', bsk: '必胜客',
-        xbk: '星巴克', nx: '奈雪的茶', rxkf: '瑞幸咖啡',
-        kd: '库迪', tas: '塔斯汀'
-      }
-      return map[pf] || pf
-    },
+   getPfName(pf) {
+  const alias = { mcd: 'mdl', pzh: 'bsk', sbk: 'xbk', lk: 'rxkf', cot: 'kd' }
+  const key = alias[pf] || pf
+  const map = {
+    kfc: '肯德基', mdl: '麦当劳', bsk: '必胜客', xbk: '星巴克',
+    nx: '奈雪的茶', rxkf: '瑞幸咖啡', kd: '库迪', tas: '塔斯汀',
+    chagee: '霸王茶姬', dicos: '德克士', molly: '茉莉奶白',
+    guming: '古茗', xc: '喜茶'
+  }
+  return map[key] || pf
+},
 
     // 获取下单类型名称
     getPackFlagName(flag) {

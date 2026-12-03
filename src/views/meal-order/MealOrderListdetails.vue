@@ -93,6 +93,26 @@
                 </div>
               </div>
             </div>
+<!-- 商品列，接在 type==3 后面 -->
+ <div v-else-if="orderData.type == 4">
+  <div v-for="(item, idx) in mcdGoodsList" :key="idx" class="goods-item">
+    <div class="goods-row">
+      <img :src="item.productImage" alt="" class="goods-img">
+      <div class="goods-info">
+        <div class="goods-name">{{ item.productName }}</div>
+        <div class="goods-spec" v-if="item.memo">{{ item.memo }}</div>
+        <div class="goods-price">
+          <!-- 左边：市场价 单价*数量 -->
+          市场价：<span class="fs10">￥</span>{{ item.marketPrice }} * {{ item.num }}
+          <span class="pl20"></span>
+          <!-- 右边：支付 单价*数量 -->
+          支付：<span class="fs10">￥</span>{{ item.amount }} * {{ item.num }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
           </template>
         </el-table-column>
         <el-table-column label="总价" align="center" width="100">
@@ -258,6 +278,9 @@ export default {
     this.loadData()
   },
   computed: {
+  mcdGoodsList() {
+  return this.order_show.detail || this.orderData.goods_list || []
+},
     // 退款金额
     // 岚廷商品列表
     ltProductsList() {
@@ -372,16 +395,35 @@ export default {
     goodsDataList() {
       return this.order_show.goodsdata || []
     },
-    takeCodes() {
-      if (this.order_show.codes) {
-        const codes = this.order_show.codes.split(',').filter(code => code.trim())
-        if (codes.length > 0) return codes
-      }
-      if (this.order_show.takeCode && Array.isArray(this.order_show.takeCode)) {
-        return this.order_show.takeCode.filter(code => code)
-      }
-      return []
-    },
+    // takeCodes() {
+    //   if (this.order_show.codes) {
+    //     const codes = this.order_show.codes.split(',').filter(code => code.trim())
+    //     if (codes.length > 0) return codes
+    //   }
+    //   if (this.order_show.takeCode && Array.isArray(this.order_show.takeCode)) {
+    //     return this.order_show.takeCode.filter(code => code)
+    //   }
+    //   return []
+    // },
+takeCodes() {
+  if (this.order_show.codes) {
+    const codes = this.order_show.codes.split(',').filter(code => code.trim())
+    if (codes.length > 0) return codes
+  }
+  if (this.order_show.takeCode && Array.isArray(this.order_show.takeCode)) {
+    return this.order_show.takeCode.filter(code => code)
+  }
+  // 新增：type=4 取餐码在 takeInfos[].takeInfo（数组）
+  if (Array.isArray(this.order_show.takeInfos) && this.order_show.takeInfos.length > 0) {
+    return this.order_show.takeInfos.map(i => i.takeInfo).filter(Boolean)
+  }
+  // 兜底：takeInfoList 若是数组也兼容（接口里是字符串，这里防万一）
+  if (Array.isArray(this.order_show.takeInfoList) && this.order_show.takeInfoList.length > 0) {
+    return this.order_show.takeInfoList.map(i => i.takeInfo).filter(Boolean)
+  }
+  return []
+},
+
     packFlagName() {
       const map = { 0: '堂食', 1: '打包', 2: '外送' }
       return map[this.orderData.packFlag] || ''
@@ -531,18 +573,43 @@ viewUser(uid) {
     },
 
     getTypeName(type) {
-      const map = { 1: '蚂蚁星球', 2: '奇票', 3: '岚廷' }
+      const map = { 1: '蚂蚁星球', 2: '奇票', 3: '岚廷',4: '来一票'}
       return map[type] || '未知'
     },
 
     getPfName(pf) {
-      const map = {
-        kfc: '肯德基', mdl: '麦当劳', bsk: '必胜客',
-        xbk: '星巴克', nx: '奈雪的茶', rxkf: '瑞幸咖啡',
-        kd: '库迪', tas: '塔斯汀'
-      }
-      return map[pf] || pf
-    },
+  if (!pf || pf === 'status') return '全部'
+  
+  // 1. 别名映射：把各种变体统一转换成标准 key
+  const alias = {
+    mcd: 'mdl',
+    pzh: 'bsk',
+    sbk: 'xbk',
+    lk: 'rxkf',
+    cot: 'kd'
+  }
+  const key = alias[pf] || pf
+
+  // 2. 标准名称映射
+  const map = {
+    kfc: '肯德基',
+    mdl: '麦当劳',
+    bsk: '必胜客',
+    xbk: '星巴克',
+    nx: '奈雪的茶',
+    rxkf: '瑞幸咖啡',
+    kd: '库迪',
+    tas: '塔斯汀',
+    chagee: '霸王茶姬',
+    dicos: '德克士',
+    molly: '茉莉奶白',
+    guming: '古茗',
+    xc: '喜茶'
+  }
+  
+  // 3. 返回匹配结果，如果没有匹配到则返回原值
+  return map[key] || pf
+},
 
     getCardType(pid) {
       const map = { 1: '超级卡', 2: '蛋糕卡', 6: '蛋糕卡' }
