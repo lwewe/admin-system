@@ -156,6 +156,12 @@ export default {
           if (data.laiyipiao !== undefined) {
             tableData.push({ name: '来一票（景区，烘培）', amount: Number(data.laiyipiao).toFixed(2) })
           }
+          if (data.yidiancan !== undefined) {
+            tableData.push({ name: '易点餐', amount: Number(data.yidiancan.balance).toFixed(2) })
+          }
+
+
+
           // 蚂蚁星球（分转元）
           if (data.mayixingqiu?.provision_amount !== undefined) {
             tableData.push({ name: '蚂蚁星球（点餐）', amount: (Number(data.mayixingqiu.provision_amount) / 100).toFixed(2) })
@@ -428,32 +434,29 @@ export default {
 
 
   .footer {
-  background-color: #fff;
-  border-top: 1px solid #e6e6e6;
-  height: 40px !important;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0 20px;
+    background-color: #fff;
+    border-top: 1px solid #e6e6e6;
+    height: 40px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
 
-  .footer-content {
-    font-size: 12px;
-    color: #666666;
+    .footer-content {
+      font-size: 12px;
+      color: #666666;
 
-    .footer-divider {
-      margin: 0 10px;
-      color: #ddd;
-    }
+      .footer-divider {
+        margin: 0 10px;
+        color: #ddd;
+      }
 
-    span {
-      &:hover {
-        // color: #409EFF;
+      span {
+        &:hover {
+          // color: #409EFF;
+        }
       }
     }
   }
 }
-}
-
-
-
 </style>
